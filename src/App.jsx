@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import UnderConstruction from './components/UnderConstruction.jsx'
 
 
 function App() {
@@ -6,7 +7,7 @@ function App() {
 
   return (
     <>
-      <h1>Welcome to the App</h1>
+      <UnderConstruction />
     </>
   )
 }

@@ -1,32 +1,56 @@
 import React from 'react';
 
-const Error = ({ message }) => {
-  if (!message) return null;
-
+export default function Error({ message = "Something went wrong. Please try again.", onRetry }) {
   return (
-    <div className="mb-4 flex items-start gap-3 rounded-lg border border-red-200 bg-red-50 p-3.5 text-sm text-red-700 animate-fade-in shadow-sm dark:border-red-900/30 dark:bg-red-950/20 dark:text-red-400">
-      {/* Warning Icon */}
-      <svg
-        className="h-5 w-5 flex-shrink-0 text-red-500 dark:text-red-400"
-        fill="none"
-        viewBox="0 0 24 24"
-        strokeWidth="2"
-        stroke="currentColor"
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          pathLength="1"
-          d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
-        />
-      </svg>
+    /* FULL PAGE WRAPPER: Bilkul 404 page jaisa structure */
+    <div className="min-h-screen w-full bg-[#090b1a] flex flex-col items-center justify-center p-6 text-center select-none relative overflow-hidden z-[9999]">
+      
+      {/* Background Decorative Neon Glows (404 Page Style) */}
+      <div className="absolute top-1/4 left-1/4 w-72 h-72 bg-cyan-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+      <div className="absolute bottom-1/4 right-1/4 w-72 h-72 bg-blue-500/10 rounded-full blur-[120px] pointer-events-none"></div>
 
-      {/* Error Text */}
-      <div className="font-medium leading-relaxed">
-        {message}
+      {/* Decorative Grid Lines */}
+      <div className="absolute inset-0 border border-slate-800/10 grid grid-cols-4 pointer-events-none">
+        <div className="border-r border-slate-800/5"></div>
+        <div className="border-r border-slate-800/5"></div>
+        <div className="border-r border-slate-800/5"></div>
+        <div></div>
+      </div>
+
+      {/* Actual Error Card Container */}
+      <div className="w-full max-w-md bg-[#121636]/50 border border-slate-800/80 rounded-2xl p-6 backdrop-blur-md text-center relative overflow-hidden shadow-[0_0_50px_rgba(0,0,0,0.3)] z-10">
+        
+        {/* Subtle Inner Card Glow */}
+        <div className="absolute -top-12 -left-12 w-32 h-32 bg-cyan-500/5 rounded-full blur-3xl pointer-events-none"></div>
+
+        {/* Warning Badge / Icon */}
+        <div className="w-12 h-12 mx-auto rounded-xl border border-slate-700 bg-[#090b1a] flex items-center justify-center text-red-500 font-mono text-lg font-bold mb-4 drop-shadow-[0_0_10px_rgba(239,68,68,0.2)]">
+          !
+        </div>
+        
+        {/* Error Info */}
+        <h4 className="text-sm font-bold text-white uppercase tracking-wider mb-2">
+          System Error
+        </h4>
+        <p className="text-xs text-red-400/90 leading-relaxed mb-5">
+          {message}
+        </p>
+        
+        {/* Action Button */}
+        {onRetry && (
+          <button 
+            onClick={onRetry}
+            className="px-5 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-xs font-bold text-white tracking-wider shadow-lg shadow-cyan-500/20 transition-all active:scale-95"
+          >
+            RETRY CONNECTION
+          </button>
+        )}
+      </div>
+
+      {/* Footer System Code Info (404 Page Style) */}
+      <div className="absolute bottom-6 text-[10px] text-slate-600 font-mono tracking-widest">
+        SYS_STATUS: ERR_CONNECTION_FAILED
       </div>
     </div>
   );
-};
-
-export default Error;
+}
